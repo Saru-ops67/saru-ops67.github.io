@@ -64,18 +64,142 @@ footer{text-align:center;padding:30px 15px;background:#080808;color:#888;margin-
  .gallery{grid-template-columns:1fr}.card img{height:235px}
  .search-form{flex-direction:column}.search-btn{padding:13px}
 }
+/* PREMIUM SECTION */
+#premium {
+  padding: 40px 7% 15px;
+  text-align: center;
+  background: linear-gradient(180deg, #050b18, #02040a);
+}
+
+#premium h2 {
+  font-size: 38px;
+  color: white;
+  margin-bottom: 12px;
+}
+
+#premium h2 span {
+  color: #168cff;
+  text-shadow: 0 0 15px #168cff;
+}
+
+.premium-intro {
+  color: #aabbd0;
+  margin: 15px 0 30px;
+}
+
+.premium-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  max-width: 850px;
+  margin: 30px auto;
+  align-items: stretch;
+}
+.premium-card {
+  width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.premium-card {
+  position: relative;
+  padding: 15px;
+  overflow: hidden;
+  background: linear-gradient(145deg, #101d32, #060b16);
+  border: 1px solid #087cff;
+  border-radius: 14px;
+  box-shadow: 0 0 15px rgba(0, 120, 255, 0.15);
+  transition: 0.3s ease;
+}
+
+.premium-preview {
+  width: calc(100% + 30px);
+  height: 120px;
+  object-fit: cover;
+  display: block;
+  margin: -15px -15px 15px;
+  border-radius: 13px 13px 0 0;
+}
+
+.premium-btn {
+  display: block;
+  width: 100%;
+  padding: 11px;
+  margin-top: 15px;
+  background: #087cff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.premium-btn:hover {
+  background: #0056b3;
+  box-shadow: 0 0 15px #087cff;
+}.premium-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 0 25px rgba(0, 120, 255, 0.4);
+  border-color: #168cff;
+}
 </style>
 </head>
 <body>
 <header>
   <div class="logo">IM<span class="grey">A</span>GEW<span class="grey">A</span>LL</div>
-  <nav><a href="#">Home</a><a href="#gallery">Explore</a><a href="#about">About</a></nav>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#gallery">Explore</a>
+    <a href="#premium">Premium</a>
+    <a href="#about">About</a>
+  </nav>
 </header>
 
-<section class="hero">
-  <h1>Discover Your Next <span>Wallpaper</span></h1>
-  <p>Explore wallpapers across nature, cars, anime, space, gaming and more.</p>
-  <form class="search-form" id="searchForm">
+<section id="premium">
+<div class="premium-grid">
+
+<article class="premium-card">
+  <img class="premium-preview"
+ src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=800"
+  alt="Nature wallpaper">
+  
+  <h3>Elite Collection</h3>
+  <p>A beautiful collection of nature and landscape wallpapers.</p>
+  <div class="premium-price">KSh 200 / $1.53</div>
+<button class="premium-btn">Get Premium</button>
+</article>
+
+<article class="premium-card">
+  <img class="premium-preview"
+  src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800"
+  alt="Space wallpaper">
+
+  <span class="premium-badge">PREMIUM</span>
+  <h3>Ultra HD Collection</h3>
+  <p>High-resolution wallpapers for your devices.</p>
+  <div class="premium-price">KSh 300 / $2.29</div>
+<button class="premium-btn">Get Premium</button>
+</article>
+        <article class="premium-card">
+    <img class="premium-preview"
+    src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=800"
+    alt="Night sky wallpaper">
+
+    <span class="premium-badge">PREMIUM</span>
+    <h3>Ultimate Bundle</h3>
+    <p>A collection of exclusive designs.</p>
+<div class="premium-price">KSh 400 / $3.05</div>
+<button class="premium-btn">Get Premium</button>
+</article>
+    </div>
+    <p class="premium-intro">Premium downloads coming soon.</p>
+    </section>
+    <section class="hero">
+    <h1>Discover Your Next <span>Wallpaper</span></h1>
+    <p>Explore wallpapers across nature, cars, anime, space, gaming and more.</p>
+    <form class="search-form" id="searchForm">
     <input type="search" id="searchInput" class="search-box" placeholder="Search wallpapers..." aria-label="Search wallpapers">
     <button class="search-btn" type="submit">Search</button>
   </form>
@@ -100,7 +224,7 @@ footer{text-align:center;padding:30px 15px;background:#080808;color:#888;margin-
       <button class="category-btn" data-category="Abstract">Abstract</button>
       <button class="category-btn" data-category="Ocean">Ocean</button>
     </div>
-    <span class="count" id="countLabel">Loading wallpapers…</span>
+    <span class="count" id="c<span class="premium-badge">PREMIUM</span>ountLabel">Loading wallpapers…</span>
   </div>
 
   <div class="gallery" id="wallpaperGallery"></div>
@@ -109,6 +233,7 @@ footer{text-align:center;padding:30px 15px;background:#080808;color:#888;margin-
     <button class="load-btn" id="loadMoreBtn">Load more wallpapers</button>
     <p class="status" id="statusMessage" aria-live="polite">Connecting to the image catalogue…</p>
   </div>
+
 </main>
 
 <footer id="about">© 2026 IMAGEWALL. Discover your next wallpaper.</footer>
@@ -369,6 +494,12 @@ async function loadBatch(initial = false) {
 
 loadMoreBtn.addEventListener('click', () => loadBatch(false));
 loadBatch(true);
+
+document.querySelectorAll('.premium-btn').forEach(button => {
+  button.addEventListener('click', () => {
+    alert('Premium downloads are coming soon! Stay tuned.');
+  });
+});
 </script>
 </body>
 </html>
