@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="google-site-verification" content="3-Qx3wRHSbKicZLHPTZFxbC7ZeB9m80LIi3cjIZ60eo">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Discover free, openly licensed wallpapers for your desktop and mobile devices.">
+<title>IMAGEWALL | Discover Wallpapers</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--blue:#4655ff;--panel:#101010;--muted:#aaa}
+body{font-family:Arial,sans-serif;background:#000;color:#fff;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 7%;background:#000;border-bottom:1px solid #222}
+.logo{font-size:28px;font-weight:900;letter-spacing:1px;color:var(--blue)}
+.logo .grey{color:#777}
+nav{display:flex;gap:25px}
+nav a{color:#ddd;text-decoration:none;font-size:15px}
+nav a:hover{color:var(--blue)}
+.hero{text-align:center;padding:72px 20px 48px}
+.hero h1{font-size:clamp(32px,5vw,52px);margin-bottom:15px}
+.hero h1 span{color:var(--blue)}
+.hero p{color:#aaa;font-size:17px;margin-bottom:25px}
+.search-form{width:min(600px,92%);margin:auto;display:flex;gap:10px}
+.search-box{flex:1;min-width:0;padding:15px 20px;border-radius:30px;border:1px solid #444;outline:none;background:#111;color:#fff;font-size:15px}
+.search-box:focus{border-color:var(--blue)}
+.search-btn,.category-btn,.load-btn{border:0;cursor:pointer;color:#fff;background:var(--blue);transition:.2s}
+.search-btn{padding:0 22px;border-radius:30px;font-weight:bold}
+.search-btn:hover,.load-btn:hover{background:#2835d8}
+main{padding:38px 7%}
+.section-heading{margin-bottom:22px}
+.section-heading h2{font-size:27px;margin-bottom:8px}
+.section-heading p,.status{color:#999;line-height:1.5}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:16px}
+.count{color:#aaa;font-size:14px}
+.categories{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
+.category-btn{padding:10px 17px;border-radius:25px;border:1px solid #444;background:#111}
+.category-btn.active{background:var(--blue);border-color:var(--blue)}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px}
+.card{background:linear-gradient(160deg,#171717,#090909);border-radius:17px;overflow:hidden;border:1px solid #292929;transition:transform .25s,border-color .25s,box-shadow .25s;min-width:0;box-shadow:0 10px 28px rgba(0,0,0,.28)}
+.card:hover{transform:translateY(-7px);border-color:var(--blue);box-shadow:0 18px 38px rgba(48,60,255,.16)}
+.card img{width:100%;height:250px;object-fit:cover;object-position:center;display:block;cursor:zoom-in;background:#171717;transition:transform .5s,filter .35s;filter:saturate(1.08) contrast(1.04)}\n.card:hover img{transform:scale(1.035);filter:saturate(1.18) contrast(1.06)}
+.card-info{padding:17px;background:linear-gradient(180deg,#121212,#090909)}
+.card-info h3{font-size:17px;margin-bottom:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.15px}
+.card-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card-bottom span{color:#aaa;font-size:12px}
+.download-btn{display:inline-block;padding:10px 15px;border-radius:8px;background:linear-gradient(135deg,#5260ff,#303cff);color:#fff;text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap;box-shadow:0 5px 16px rgba(48,60,255,.2)}\n.download-btn:hover{background:linear-gradient(135deg,#6975ff,#3d49ed)}
+.credit{display:block;color:#777;font-size:11px;line-height:1.4;margin-top:9px}
+.credit a{color:#9ba2ff}
+.empty-message{color:#aaa;padding:30px 0;display:none}
+.load-wrap{text-align:center;padding:32px 0 8px}
+.load-btn{padding:13px 24px;border-radius:25px;font-weight:bold}
+.load-btn:disabled{opacity:.55;cursor:wait}
+.status{text-align:center;font-size:13px;min-height:22px;margin-top:12px}
+footer{text-align:center;padding:30px 15px;background:#080808;color:#888;margin-top:45px}
+.modal{display:none;position:fixed;z-index:1000;inset:0;background:rgba(0,0,0,.95);justify-content:center;align-items:center;padding:20px}
+.modal-content{position:relative;width:min(900px,100%);text-align:center}
+.modal-content img{width:100%;max-height:72vh;object-fit:contain;border-radius:10px}
+.modal-content h2{margin:13px 0}
+.close-btn{position:absolute;top:-40px;right:0;font-size:35px;color:#fff;background:none;border:0;cursor:pointer}
+@media(max-width:900px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+ header{flex-direction:column;gap:15px}nav{gap:17px;flex-wrap:wrap;justify-content:center}
+ .hero{padding:50px 15px}.hero p{font-size:15px}main{padding:30px 5%}
+ .gallery{grid-template-columns:1fr}.card img{height:235px}
+ .search-form{flex-direction:column}.search-btn{padding:13px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">IM<span class="grey">A</span>GEW<span class="grey">A</span>LL</div>
+  <nav><a href="#">Home</a><a href="#gallery">Explore</a><a href="#about">About</a></nav>
+</header>
+
+<section class="hero">
+  <h1>Discover Your Next <span>Wallpaper</span></h1>
+  <p>Explore wallpapers across nature, cars, anime, space, gaming and more.</p>
+  <form class="search-form" id="searchForm">
+    <input type="search" id="searchInput" class="search-box" placeholder="Search wallpapers..." aria-label="Search wallpapers">
+    <button class="search-btn" type="submit">Search</button>
+  </form>
+</section>
+
+<main id="gallery">
+  <div class="section-heading">
+    <h2>Explore Wallpapers</h2>
+    <p>Discover free images from the Openverse catalogue. Image credits and licence details are shown with each result.</p>
+  </div>
+  <div class="toolbar">
+    <div class="categories" id="categories">
+      <button class="category-btn active" data-category="All">All</button>
+      <button class="category-btn" data-category="Nature">Nature</button>
+      <button class="category-btn" data-category="Cars">Cars</button>
+      <button class="category-btn" data-category="Anime">Anime</button>
+      <button class="category-btn" data-category="Space">Space</button>
+      <button class="category-btn" data-category="Gaming">Gaming</button>
+      <button class="category-btn" data-category="Technology">Technology</button>
+      <button class="category-btn" data-category="Animals">Animals</button>
+      <button class="category-btn" data-category="Architecture">Architecture</button>
+      <button class="category-btn" data-category="Abstract">Abstract</button>
+      <button class="category-btn" data-category="Ocean">Ocean</button>
+    </div>
+    <span class="count" id="countLabel">Loading wallpapers…</span>
+  </div>
+
+  <div class="gallery" id="wallpaperGallery"></div>
+  <p class="empty-message" id="emptyMessage">No wallpapers match your search. Try another word or category.</p>
+  <div class="load-wrap">
+    <button class="load-btn" id="loadMoreBtn">Load more wallpapers</button>
+    <p class="status" id="statusMessage" aria-live="polite">Connecting to the image catalogue…</p>
+  </div>
+</main>
+
+<footer id="about">© 2026 IMAGEWALL. Discover your next wallpaper.</footer>
+
+<div class="modal" id="previewModal" role="dialog" aria-modal="true" aria-label="Wallpaper preview">
+  <div class="modal-content">
+    <button class="close-btn" id="closeModal" aria-label="Close preview">&times;</button>
+    <img id="previewImage" src="" alt="Wallpaper preview">
+    <h2 id="previewTitle"></h2>
+    <p id="previewCredit" class="credit"></p>
+  </div>
+</div>
+
+<script>
+/*
+  IMAGEWALL uses the public Openverse image-search API.
+  The API is rate-limited and its available results vary by category.
+  This page loads results in batches; it does not download or store 1,000
+  image files on GitHub Pages.
+*/
+const API = 'https://api.openverse.org/v1/images/';
+const TARGET_WALLPAPERS = 1000;
+const BATCH_SIZE = 20;
+const categories = {
+  Nature: 'nature landscape wallpaper',
+  Cars: 'sports car automobile',
+  Anime: 'anime illustration',
+  Space: 'space galaxy nebula',
+  Gaming: 'video game fantasy landscape',
+  Technology: 'technology computer digital',
+  Animals: 'wild animals wildlife',
+  Architecture: 'architecture city buildings',
+  Abstract: 'abstract art pattern',
+  Ocean: 'ocean sea underwater'
+};
+
+const gallery = document.getElementById('wallpaperGallery');
+const searchInput = document.getElementById('searchInput');
+const searchForm = document.getElementById('searchForm');
+const categoryButtons = [...document.querySelectorAll('.category-btn')];
+const emptyMessage = document.getElementById('emptyMessage');
+const countLabel = document.getElementById('countLabel');
+const statusMessage = document.getElementById('statusMessage');
+const loadMoreBtn = document.getElementById('loadMoreBtn');
+const modal = document.getElementById('previewModal');
+const previewImage = document.getElementById('previewImage');
+const previewTitle = document.getElementById('previewTitle');
+const previewCredit = document.getElementById('previewCredit');
+
+let activeCategory = 'All';
+let allImages = [];
+let categoryPages = Object.fromEntries(Object.keys(categories).map(name => [name, 1]));
+let categoryFinished = new Set();
+let loading = false;
+
+function safeText(value, fallback) {
+  return (typeof value === 'string' && value.trim()) ? value.trim() : fallback;
+}
+
+function makeCard(item) {
+  const card = document.createElement('article');
+  card.className = 'card';
+  card.dataset.category = item.category;
+  card.dataset.search = `${item.title} ${item.category} ${item.creator}`.toLowerCase();
+
+  const image = document.createElement('img');
+  // Use the full image URL in the gallery for a sharper, higher-quality display.
+  image.src = item.image || item.thumbnail;
+  image.decoding = 'async';
+  image.alt = item.title;
+  image.loading = 'lazy';
+  image.addEventListener('error', () => card.remove(), { once: true });
+  image.addEventListener('click', () => openPreview(item));
+
+  const info = document.createElement('div');
+  info.className = 'card-info';
+  const title = document.createElement('h3');
+  title.textContent = item.title;
+
+  const bottom = document.createElement('div');
+  bottom.className = 'card-bottom';
+  const label = document.createElement('span');
+  label.textContent = item.category;
+  const download = document.createElement('a');
+  download.className = 'download-btn';
+  download.href = item.image;
+  download.target = '_blank';
+  download.rel = 'noopener noreferrer';
+  download.textContent = 'Open image';
+
+  const credit = document.createElement('small');
+  credit.className = 'credit';
+  const creator = item.creator ? ` by ${item.creator}` : '';
+  credit.append(document.createTextNode(`Credit: ${creator || 'creator not listed'} · Licence: ${item.license || 'check source'}`));
+  if (item.source) {
+    credit.append(document.createTextNode(' · '));
+    const sourceLink = document.createElement('a');
+    sourceLink.href = item.source;
+    sourceLink.target = '_blank';
+    sourceLink.rel = 'noopener noreferrer';
+    sourceLink.textContent = 'View source and licence';
+    credit.append(sourceLink);
+  }
+
+  bottom.append(label, download);
+  info.append(title, bottom, credit);
+  card.append(image, info);
+  return card;
+}
+
+function openPreview(item) {
+  previewImage.src = item.image || item.thumbnail;
+  previewTitle.textContent = item.title;
+  previewCredit.textContent = `Creator: ${item.creator || 'Not listed'} · Licence: ${item.license || 'Check source'}`;
+  modal.style.display = 'flex';
+}
+function closePreview() {
+  modal.style.display = 'none';
+  previewImage.src = '';
+}
+document.getElementById('closeModal').addEventListener('click', closePreview);
+modal.addEventListener('click', event => { if (event.target === modal) closePreview(); });
+document.addEventListener('keydown', event => { if (event.key === 'Escape') closePreview(); });
+
+function applyFilters() {
+  const query = searchInput.value.trim().toLowerCase();
+  let visible = 0;
+  [...gallery.children].forEach(card => {
+    const matchesCategory = activeCategory === 'All' || card.dataset.category === activeCategory;
+    const matchesSearch = card.dataset.search.includes(query);
+    const show = matchesCategory && matchesSearch;
+    card.style.display = show ? '' : 'none';
+    if (show) visible++;
+  });
+  emptyMessage.style.display = visible ? 'none' : 'block';
+  countLabel.textContent = `${allImages.length.toLocaleString()} wallpapers loaded · target ${TARGET_WALLPAPERS.toLocaleString()}`;
+}
+searchForm.addEventListener('submit', event => {
+  event.preventDefault();
+  applyFilters();
+  document.getElementById('gallery').scrollIntoView({ behavior: 'smooth' });
+});
+searchInput.addEventListener('input', applyFilters);
+
+categoryButtons.forEach(button => {
+  button.addEventListener('click', () => {
+    categoryButtons.forEach(item => item.classList.remove('active'));
+    button.classList.add('active');
+    activeCategory = button.dataset.category;
+    applyFilters();
+  });
+});
+
+const seen = new Set();
+function resultToItem(result, category) {
+  const image = result.url;
+  const thumbnail = result.thumbnail || result.url;
+  if (!image || !thumbnail) return null;
+  const key = result.id || image;
+  if (seen.has(key)) return null;
+  seen.add(key);
+  return {
+    image,
+    thumbnail,
+    title: safeText(result.title, `${category} wallpaper`),
+    category,
+    creator: safeText(result.creator, ''),
+    license: [result.license, result.license_version].filter(Boolean).join(' '),
+    source: result.foreign_landing_url || result.detail_url || ''
+  };
+}
+
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+async function fetchCategory(category) {
+  if (categoryFinished.has(category)) return 0;
+  const page = categoryPages[category];
+  const params = new URLSearchParams({
+    q: categories[category],
+    page: String(page),
+    page_size: String(BATCH_SIZE),
+    license_type: 'commercial',
+    mature: 'false'
+  });
+
+  const response = await fetch(`${API}?${params.toString()}`);
+  if (!response.ok) {
+    if (response.status === 404) categoryFinished.add(category);
+    throw new Error(response.status === 429
+      ? 'The image catalogue is temporarily rate-limiting requests. Wait a little and try again.'
+      : `Image catalogue returned error ${response.status}.`);
+  }
+  const data = await response.json();
+  const results = Array.isArray(data.results) ? data.results : [];
+  let added = 0;
+
+  results.forEach(result => {
+    const item = resultToItem(result, category);
+    if (item) {
+      allImages.push(item);
+      gallery.appendChild(makeCard(item));
+      added++;
+    }
+  });
+
+  categoryPages[category]++;
+  if (!results.length || page >= (data.page_count || page)) categoryFinished.add(category);
+  return added;
+}
+
+async function loadBatch(initial = false) {
+  if (loading) return;
+  loading = true;
+  loadMoreBtn.disabled = true;
+  loadMoreBtn.textContent = 'Loading…';
+  statusMessage.textContent = initial ? 'Finding wallpapers in each category…' : 'Loading another batch…';
+
+  let addedThisBatch = 0;
+  let errors = 0;
+  const names = Object.keys(categories);
+
+  try {
+    for (let i = 0; i < names.length; i++) {
+      if (allImages.length >= TARGET_WALLPAPERS) break;
+      const name = names[i];
+      if (categoryFinished.has(name)) continue;
+      try {
+        addedThisBatch += await fetchCategory(name);
+      } catch (error) {
+        errors++;
+        statusMessage.textContent = error.message;
+        if (error.message.includes('rate-limiting')) break;
+      }
+      // Keep anonymous API requests spaced out to respect its rate limits.
+      if (i < names.length - 1) await sleep(1100);
+    }
+  } finally {
+    loading = false;
+    loadMoreBtn.disabled = false;
+    loadMoreBtn.textContent = 'Load more wallpapers';
+    applyFilters();
+
+    if (allImages.length >= TARGET_WALLPAPERS) {
+      statusMessage.textContent = 'The 1,000-wallpaper target has been reached.';
+      loadMoreBtn.hidden = true;
+    } else if (categoryFinished.size === names.length) {
+      statusMessage.textContent = `The catalogue returned ${allImages.length} available results. More results may not be available for these searches.`;
+      loadMoreBtn.hidden = true;
+    } else if (errors && addedThisBatch === 0) {
+      statusMessage.textContent += ' Please try again later.';
+    } else {
+      statusMessage.textContent = addedThisBatch
+        ? `Added ${addedThisBatch} wallpapers. Select “Load more wallpapers” for the next batch.`
+        : 'No new results in this batch. Try loading again later.';
+    }
+  }
+}
+
+loadMoreBtn.addEventListener('click', () => loadBatch(false));
+loadBatch(true);
+</script>
+</body>
+</html>
