@@ -1,40 +1,44 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Google Analytics -->
+<!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JNTC8EH14H"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-JNTC8EH14H');
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-JNTC8EH14H');
 </script>
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-JNTC8EH14H"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
 
-  gtag('config', 'G-JNTC8EH14H');
-</script>
-<meta name="google-site-verification" content="5GFTl7X_a1UgvrhaZL4fB12fxoHszUEHq6Ouh5vnDGQ" />
-  <meta name="google-site-verification" content="3-Qx3wRHSbKicZLHPTZFxbC7ZeB9m80LIi3cjIZ60eo">
+<meta name="google-site-verification" content="5GFTl7X_a1UgvrhaZL4fB12fxoHszUEHq6Ouh5vnDGQ">
+<meta name="google-site-verification" content="3-Qx3wRHSbKicZLHPTZFxbC7ZeB9m80LIi3cjIZ60eo">
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Discover free, openly licensed wallpapers for your desktop and mobile devices.">
-<title>IMAGEWALL | Discover Wallpapers</title>
+
+<title>WALLSPACE | Discover Wallpapers</title>
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--blue:#4655ff;--panel:#101010;--muted:#aaa}
+html{scroll-behavior:smooth}
+:root{--blue:#4655ff}
 body{font-family:Arial,sans-serif;background:#000;color:#fff;min-height:100vh}
-header{display:flex;justify-content:space-between;align-items:center;padding:22px 7%;background:#000;border-bottom:1px solid #222}
-.logo{font-size:28px;font-weight:900;letter-spacing:1px;color:var(--blue)}
-.logo .grey{color:#777}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 7%;border-bottom:1px solid #222}
+.logo{font-size:28px;font-weight:900;letter-spacing:1px;color:var(--blue);display:flex;align-items:center}
+.letter-a{display:inline-block;width:22px;height:28px;position:relative;margin:0 1px}
+.letter-a::before,.letter-a::after{content:"";position:absolute;inset:0}
+.letter-a::before{background:var(--blue);clip-path:polygon(42% 0,58% 0,100% 100%,78% 100%)}
+.letter-a::after{background:#888;clip-path:polygon(42% 0,58% 0,22% 100%,0 100%)}
 nav{display:flex;gap:25px}
 nav a{color:#ddd;text-decoration:none;font-size:15px}
 nav a:hover{color:var(--blue)}
-.hero{text-align:center;padding:72px 20px 48px}
+
+/* Premium notification */
+.promo{position:sticky;top:0;z-index:100;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;padding:10px 16px;background:#0b2a5c;font-size:14px;text-align:center}
+.promo a{background:#fff;color:#0b2a5c;padding:6px 14px;border-radius:20px;font-weight:bold;text-decoration:none}
+
+.hero{text-align:center;padding:60px 20px 40px}
 .hero h1{font-size:clamp(32px,5vw,52px);margin-bottom:15px}
 .hero h1 span{color:var(--blue)}
 .hero p{color:#aaa;font-size:17px;margin-bottom:25px}
@@ -44,129 +48,279 @@ nav a:hover{color:var(--blue)}
 .search-btn,.category-btn,.load-btn{border:0;cursor:pointer;color:#fff;background:var(--blue);transition:.2s}
 .search-btn{padding:0 22px;border-radius:30px;font-weight:bold}
 .search-btn:hover,.load-btn:hover{background:#2835d8}
-main{padding:38px 7%}
+
+main{padding:38px 7%;scroll-margin-top:70px}
 .section-heading{margin-bottom:22px}
 .section-heading h2{font-size:27px;margin-bottom:8px}
-.section-heading p,.status{color:#999;line-height:1.5}
-.toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:16px}
-.count{color:#aaa;font-size:14px}
-.categories{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
+.section-heading p{color:#999;line-height:1.5}
+.categories{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
 .category-btn{padding:10px 17px;border-radius:25px;border:1px solid #444;background:#111}
 .category-btn.active{background:var(--blue);border-color:var(--blue)}
+.count{display:block;color:#aaa;font-size:14px;margin-bottom:20px}
 .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px}
-.card{background:linear-gradient(160deg,#171717,#090909);border-radius:17px;overflow:hidden;border:1px solid #292929;transition:transform .25s,border-color .25s,box-shadow .25s;min-width:0;box-shadow:0 10px 28px rgba(0,0,0,.28)}
-.card:hover{transform:translateY(-7px);border-color:var(--blue);box-shadow:0 18px 38px rgba(48,60,255,.16)}
-.card img{width:100%;height:250px;object-fit:cover;object-position:center;display:block;cursor:zoom-in;background:#171717;transition:transform .5s,filter .35s;filter:saturate(1.08) contrast(1.04)}\n.card:hover img{transform:scale(1.035);filter:saturate(1.18) contrast(1.06)}
-.card-info{padding:17px;background:linear-gradient(180deg,#121212,#090909)}
-.card-info h3{font-size:17px;margin-bottom:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.15px}
+.card{background:#101010;border-radius:17px;overflow:hidden;border:1px solid #292929;min-width:0;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-7px);border-color:var(--blue)}
+.card img{width:100%;height:250px;object-fit:cover;display:block;cursor:zoom-in;background:#171717}
+.card-info{padding:17px}
+.card-info h3{font-size:17px;margin-bottom:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .card-bottom span{color:#aaa;font-size:12px}
-.download-btn{display:inline-block;padding:10px 15px;border-radius:8px;background:linear-gradient(135deg,#5260ff,#303cff);color:#fff;text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap;box-shadow:0 5px 16px rgba(48,60,255,.2)}\n.download-btn:hover{background:linear-gradient(135deg,#6975ff,#3d49ed)}
-.credit{display:block;color:#777;font-size:11px;line-height:1.4;margin-top:9px}
+.download-btn{padding:10px 15px;border-radius:8px;background:linear-gradient(135deg,#5260ff,#303cff);color:#fff;text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap}
+.download-btn:hover{background:linear-gradient(135deg,#6975ff,#3d49ed)}
+.credit{display:block;color:#888;font-size:11px;line-height:1.4;margin-top:9px}
 .credit a{color:#9ba2ff}
-.empty-message{color:#aaa;padding:30px 0;display:none}
 .load-wrap{text-align:center;padding:32px 0 8px}
 .load-btn{padding:13px 24px;border-radius:25px;font-weight:bold}
 .load-btn:disabled{opacity:.55;cursor:wait}
-.status{text-align:center;font-size:13px;min-height:22px;margin-top:12px}
-footer{text-align:center;padding:30px 15px;background:#080808;color:#888;margin-top:45px}
+.status{color:#999;font-size:13px;min-height:22px;margin-top:12px}
+
+#premium{padding:45px 7%;text-align:center;background:linear-gradient(180deg,#050b18,#02040a);scroll-margin-top:60px}
+#premium h2{font-size:32px}
+.premium-intro{color:#aabbd0;margin:10px 0 30px}
+.premium-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;max-width:1200px;margin:auto}
+.premium-card{display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(145deg,#101d32,#060b16);border:1px solid #087cff;border-radius:14px;transition:.3s}
+.premium-card:hover{transform:translateY(-8px);box-shadow:0 0 25px rgba(0,120,255,.4)}
+.premium-preview{width:100%;height:170px;object-fit:cover;display:block}
+.premium-body{display:flex;flex-direction:column;flex:1;gap:8px;padding:16px;text-align:left}
+.premium-body p{color:#c5cede;line-height:1.4}
+.premium-price{margin-top:auto;padding-top:8px;font-size:22px;font-weight:bold}
+.premium-price small{font-size:13px;font-weight:normal;color:#aabbd0}
+.premium-btn{padding:12px;background:#006ee6;color:#fff;border:0;border-radius:8px;font-size:15px;font-weight:bold;cursor:pointer}
+.premium-btn:hover{background:#0056b3}
+
+footer{text-align:center;padding:30px 15px;background:#080808;color:#888}
 .modal{display:none;position:fixed;z-index:1000;inset:0;background:rgba(0,0,0,.95);justify-content:center;align-items:center;padding:20px}
 .modal-content{position:relative;width:min(900px,100%);text-align:center}
 .modal-content img{width:100%;max-height:72vh;object-fit:contain;border-radius:10px}
 .modal-content h2{margin:13px 0}
 .close-btn{position:absolute;top:-40px;right:0;font-size:35px;color:#fff;background:none;border:0;cursor:pointer}
+
+@media(max-width:1000px){.premium-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){
- header{flex-direction:column;gap:15px}nav{gap:17px;flex-wrap:wrap;justify-content:center}
- .hero{padding:50px 15px}.hero p{font-size:15px}main{padding:30px 5%}
- .gallery{grid-template-columns:1fr}.card img{height:235px}
- .search-form{flex-direction:column}.search-btn{padding:13px}
-}
-/* PREMIUM SECTION */
-#premium {
-  padding: 40px 7% 15px;
-  text-align: center;
-  background: linear-gradient(180deg, #050b18, #02040a);
+  header{flex-direction:column;gap:15px}
+  nav{gap:17px;flex-wrap:wrap;justify-content:center}
+  .gallery,.premium-grid{grid-template-columns:1fr}
+  .search-form{flex-direction:column}
+  .search-btn{padding:13px}
 }
 
-#premium h2 {
-  font-size: 38px;
+/* Featured row and category tiles */
+.featured{padding:30px 7% 0}
+.featured h2{margin-bottom:16px}
+.row{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.shot{position:relative;flex:0 0 min(420px,82%);aspect-ratio:16/9;border-radius:10px;overflow:hidden;scroll-snap-align:start;cursor:zoom-in}
+.shot img{width:100%;height:100%;object-fit:cover}
+.shot b{position:absolute;top:10px;left:10px;background:#111c;padding:4px 9px;border-radius:7px;font-size:12px}
+.shot span{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 12px;background:linear-gradient(transparent,#000d);font-weight:bold}
+.categories{flex-wrap:nowrap;overflow-x:auto;padding-bottom:10px}
+.category-btn{flex:0 0 170px;border-radius:14px;overflow:hidden;padding:0;text-align:left;background:#171b30;border:2px solid transparent;font-weight:bold}
+.category-btn img{display:block;width:100%;height:95px;object-fit:cover}
+.category-btn span{display:block;padding:12px}
+
+/* PREMIUM COLLECTION SLIDE-OUT PANEL */
+.premium-panel {
+  position: fixed;
+  top: 0;
+ right: -520px;
+  width: 420px;
+  max-width: 100%;
+  height: 100vh;
+
+  background:
+    radial-gradient(ellipse at 75% 20%, rgba(0, 65, 160, 0.22), transparent 40%),
+    radial-gradient(ellipse at 25% 75%, rgba(0, 45, 120, 0.18), transparent 45%),
+    #020713;
+
   color: white;
-  margin-bottom: 12px;
-}
-
-#premium h2 span {
-  color: #168cff;
-  text-shadow: 0 0 15px #168cff;
-}
-
-.premium-intro {
-  color: #aabbd0;
-  margin: 15px 0 30px;
-}
-
-.premium-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-  max-width: 850px;
-  margin: 30px auto;
-  align-items: stretch;
-}
-.premium-card {
-  width: 100%;
+  z-index: 10001;
+  padding: 30px 22px;
   box-sizing: border-box;
-  min-width: 0;
+  transition: right 0.4s ease;
+  overflow-y: auto;
+  isolation: isolate;
 }
 
-.premium-card {
+/* Starry night sky */
+
+.premium-panel::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, #fff, transparent),
+    radial-gradient(1px 1px at 70% 20%, #fff, transparent),
+    radial-gradient(2px 2px at 50% 70%, #5b9cff, transparent),
+    radial-gradient(1px 1px at 90% 80%, #fff, transparent),
+    radial-gradient(1px 1px at 30% 90%, #fff, transparent),
+    radial-gradient(2px 2px at 80% 50%, #6daaff, transparent);
+
+  background-size: 180px 180px;
+  opacity: 0.55;
+}
+
+.premium-panel.active {
+  right: 0;
+}
+
+/* Dark overlay behind panel */
+
+.premium-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  z-index: 10000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.premium-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.close-premium {
+  float: right;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 26px;
+  cursor: pointer;
   position: relative;
-  padding: 15px;
-  overflow: hidden;
-  background: linear-gradient(145deg, #101d32, #060b16);
-  border: 1px solid #087cff;
-  border-radius: 14px;
-  box-shadow: 0 0 15px rgba(0, 120, 255, 0.15);
+  z-index: 2;
+}
+
+/* Panel heading */
+
+.premium-panel h2 {
+  font-size: 27px;
+  margin-bottom: 10px;
+}
+
+.premium-panel > p {
+  color: #aabbd0;
+  margin-bottom: 25px;
+}
+
+/* Collection boundaries */
+
+.premium-item {
+  position: relative;
+  padding: 18px;
+margin-top: 18px;
+border-radius: 18px;
+
+  background:
+    radial-gradient(
+      ellipse at 85% 75%,
+      rgba(0, 90, 220, 0.13),
+      transparent 45%
+    ),
+    rgba(3, 14, 35, 0.94);
+
+  border: 2px solid #1765c9;
+
+  box-shadow:
+    0 0 10px rgba(0, 105, 255, 0.28),
+    inset 0 0 12px rgba(0, 80, 180, 0.08);
+
   transition: 0.3s ease;
 }
 
-.premium-preview {
-  width: calc(100% + 30px);
-  height: 120px;
-  object-fit: cover;
-  display: block;
-  margin: -15px -15px 15px;
-  border-radius: 13px 13px 0 0;
+.premium-item:hover {
+  border-color: #258aff;
+  box-shadow:
+    0 0 16px rgba(0, 120, 255, 0.35),
+    inset 0 0 15px rgba(0, 100, 255, 0.10);
+}
+.premium-item > img {
+   width: 100%;
+   height: 150px;
+   object-fit: cover;
+   display: block;
+   border-radius: 12px;
+   margin-bottom: 15px;
+}
+.premium-item h3 {
+  font-size: 20px;
+  margin-bottom: 5px;
 }
 
-.premium-btn {
-  display: block;
-  width: 100%;
-  padding: 11px;
-  margin-top: 15px;
-  background: #087cff;
+.premium-item p {
+  font-size: 17px;
+  color: #9ddfff;
+  margin-bottom: 20px;
+}
+
+/* Explore buttons */
+
+.premium-item button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+
+  min-width: 185px;
+  padding: 9px 16px;
+
+  background: rgba(0, 35, 90, 0.75);
   color: white;
-  border: none;
-  border-radius: 8px;
-  font-size: 15px;
+
+  border: 2px solid #078cff;
+  border-radius: 22px;
+
+  font-size: 17px;
   font-weight: bold;
   cursor: pointer;
+
+  box-shadow: 0 0 9px rgba(0, 110, 255, 0.3);
   transition: 0.3s ease;
 }
 
-.premium-btn:hover {
-  background: #0056b3;
-  box-shadow: 0 0 15px #087cff;
-}.premium-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 0 25px rgba(0, 120, 255, 0.4);
-  border-color: #168cff;
+.premium-item button:hover {
+  background: #0759ad;
+  box-shadow: 0 0 16px rgba(0, 130, 255, 0.45);
+}
+
+/* Small collection images */
+
+.premium-item button img {
+  width: 43px;
+  height: 40px;
+  object-fit: contain;
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+  .premium-panel {
+    width: 100%;
+    right: -100%;
+    padding: 25px 18px;
+  }
+
+  .premium-panel.active {
+    right: 0;
+  }
+
+  .premium-item {
+    padding: 22px;
+    border-radius: 21px;
+    margin-top: 24px;
+  }
+
+  .premium-item h3 {
+    font-size: 21px;
+  }
 }
 </style>
 </head>
 <body>
 <header>
-  <div class="logo">IM<span class="grey">A</span>GEW<span class="grey">A</span>LL</div>
+  <div class="logo" aria-label="WallSpace">W<span class="letter-a"></span>LLSP<span class="letter-a"></span>CE</div>
   <nav>
     <a href="#">Home</a>
     <a href="#gallery">Explore</a>
@@ -175,52 +329,23 @@ footer{text-align:center;padding:30px 15px;background:#080808;color:#888;margin-
   </nav>
 </header>
 
-<section id="premium">
-<div class="premium-grid">
+<div class="promo">
+  <span>✨ Premium collections are coming soon, from KSh 100.</span>
+ <a href="#" onclick="openPremiumPanel(); return false;">View collections</a>
+</div>
 
-<article class="premium-card">
-  <img class="premium-preview"
- src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=800"
-  alt="Nature wallpaper">
-  
-  <h3>Elite Collection</h3>
-  <p>A beautiful collection of nature and landscape wallpapers.</p>
-  <div class="premium-price">KSh 200 / $1.53</div>
-<button class="premium-btn">Get Premium</button>
-</article>
-
-<article class="premium-card">
-  <img class="premium-preview"
-  src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800"
-  alt="Space wallpaper">
-
-  <span class="premium-badge">PREMIUM</span>
-  <h3>Ultra HD Collection</h3>
-  <p>High-resolution wallpapers for your devices.</p>
-  <div class="premium-price">KSh 300 / $2.29</div>
-<button class="premium-btn">Get Premium</button>
-</article>
-        <article class="premium-card">
-    <img class="premium-preview"
-    src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=800"
-    alt="Night sky wallpaper">
-
-    <span class="premium-badge">PREMIUM</span>
-    <h3>Ultimate Bundle</h3>
-    <p>A collection of exclusive designs.</p>
-<div class="premium-price">KSh 400 / $3.05</div>
-<button class="premium-btn">Get Premium</button>
-</article>
-    </div>
-    <p class="premium-intro">Premium downloads coming soon.</p>
-    </section>
-    <section class="hero">
-    <h1>Discover Your Next <span>Wallpaper</span></h1>
-    <p>Explore wallpapers across nature, cars, anime, space, gaming and more.</p>
-    <form class="search-form" id="searchForm">
+<section class="hero">
+  <h1>Discover Your Next <span>Wallpaper</span></h1>
+  <p>Explore wallpapers across nature, cars, anime, space, gaming and more.</p>
+  <form class="search-form" id="searchForm">
     <input type="search" id="searchInput" class="search-box" placeholder="Search wallpapers..." aria-label="Search wallpapers">
     <button class="search-btn" type="submit">Search</button>
   </form>
+</section>
+
+<section class="featured" id="featured">
+  <h2>Featured wallpapers</h2>
+  <div class="row" id="featuredRow"></div>
 </section>
 
 <main id="gallery">
@@ -228,33 +353,78 @@ footer{text-align:center;padding:30px 15px;background:#080808;color:#888;margin-
     <h2>Explore Wallpapers</h2>
     <p>Discover free images from the Openverse catalogue. Image credits and licence details are shown with each result.</p>
   </div>
-  <div class="toolbar">
-    <div class="categories" id="categories">
-      <button class="category-btn active" data-category="All">All</button>
-      <button class="category-btn" data-category="Nature">Nature</button>
-      <button class="category-btn" data-category="Cars">Cars</button>
-      <button class="category-btn" data-category="Anime">Anime</button>
-      <button class="category-btn" data-category="Space">Space</button>
-      <button class="category-btn" data-category="Gaming">Gaming</button>
-      <button class="category-btn" data-category="Technology">Technology</button>
-      <button class="category-btn" data-category="Animals">Animals</button>
-      <button class="category-btn" data-category="Architecture">Architecture</button>
-      <button class="category-btn" data-category="Abstract">Abstract</button>
-      <button class="category-btn" data-category="Ocean">Ocean</button>
-    </div>
-    <span class="count" id="c<span class="premium-badge">PREMIUM</span>ountLabel">Loading wallpapers…</span>
+  <div class="categories">
+    <button class="category-btn active" data-category="All">All</button>
+    <button class="category-btn" data-category="Nature">Nature</button>
+    <button class="category-btn" data-category="Cars">Cars</button>
+    <button class="category-btn" data-category="Anime">Anime</button>
+    <button class="category-btn" data-category="Space">Space</button>
+    <button class="category-btn" data-category="Gaming">Gaming</button>
+    <button class="category-btn" data-category="Technology">Technology</button>
+    <button class="category-btn" data-category="Animals">Animals</button>
+    <button class="category-btn" data-category="Architecture">Architecture</button>
+    <button class="category-btn" data-category="Abstract">Abstract</button>
+    <button class="category-btn" data-category="Ocean">Ocean</button>
+<button class="category-btn" data-category="Dark Motivation">Dark Motivation</button>
+<button class="category-btn" data-category="Dark Fantasy">Dark Fantasy</button>
+<button class="category-btn" data-category="Angels & Statues">Angels &amp; Statues</button>
+<button class="category-btn" data-category="Pirates & Ships">Pirates &amp; Ships</button>
+<button class="category-btn" data-category="Luxury Cars">Luxury Cars</button>
+<button class="category-btn" data-category="Wealth & Success">Wealth &amp; Success</button>
   </div>
+  <span class="count" id="countLabel">Loading wallpapers…</span>
 
   <div class="gallery" id="wallpaperGallery"></div>
-  <p class="empty-message" id="emptyMessage">No wallpapers match your search. Try another word or category.</p>
-  <div class="load-wrap">
-    <button class="load-btn" id="loadMoreBtn">Load more wallpapers</button>
-    <p class="status" id="statusMessage" aria-live="polite">Connecting to the image catalogue…</p>
-  </div>
-
+ <div class="load-wrap">
+  <p class="status" id="statusMessage" aria-live="polite"></p>
+  <div id="loadSentinel"></div>
+</div>
 </main>
 
-<footer id="about">© 2026 IMAGEWALL. Discover your next wallpaper.</footer>
+<section id="premium">
+  <h2>Premium Collections</h2>
+  <p class="premium-intro">Premium downloads coming soon.</p>
+  <div class="premium-grid">
+    <article class="premium-card">
+      <img class="premium-preview" src="images/starter.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=800'" alt="Mountain lake with a cabin">
+      <div class="premium-body">
+        <h3>Starter Collection</h3>
+        <p>A beautiful starter collection of wallpapers.</p>
+        <div class="premium-price">KSh 100 <small>≈ $0.76</small></div>
+        <button class="premium-btn" onclick="buyPremium('Starter Collection', 100)">Get Premium</button>
+      </div>
+    </article>
+    <article class="premium-card">
+      <img class="premium-preview" src="images/elite.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=800'" alt="Sunset over misty hills">
+      <div class="premium-body">
+        <h3>Elite Collection</h3>
+        <p>A beautiful collection of nature and landscape wallpapers.</p>
+        <div class="premium-price">KSh 200 <small>≈ $1.53</small></div>
+        <button class="premium-btn" onclick="buyPremium('Elite Collection', 200)">Get Premium</button>
+      </div>
+    </article>
+    <article class="premium-card">
+      <img class="premium-preview" src="images/ultra.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800'" alt="Mountain landscape">
+      <div class="premium-body">
+        <h3>Ultra HD Collection</h3>
+        <p>High-resolution wallpapers for your devices.</p>
+        <div class="premium-price">KSh 300 <small>≈ $2.29</small></div>
+        <button class="premium-btn" onclick="buyPremium('Ultra HD Collection', 300)">Get Premium</button>
+      </div>
+    </article>
+    <article class="premium-card">
+      <img class="premium-preview" src="images/ultimate.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=800'" alt="Ocean waves">
+      <div class="premium-body">
+        <h3>Ultimate Bundle</h3>
+        <p>A collection of exclusive designs.</p>
+        <div class="premium-price">KSh 400 <small>≈ $3.05</small></div>
+        <button class="premium-btn" onclick="buyPremium('Ultimate Bundle', 400)">Get Premium</button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<footer id="about">© 2026 WALLSPACE. Discover your next wallpaper.</footer>
 
 <div class="modal" id="previewModal" role="dialog" aria-modal="true" aria-label="Wallpaper preview">
   <div class="modal-content">
@@ -265,17 +435,9 @@ footer{text-align:center;padding:30px 15px;background:#080808;color:#888;margin-
   </div>
 </div>
 
-<script>
-/*
-  IMAGEWALL uses the public Openverse image-search API.
-  The API is rate-limited and its available results vary by category.
-  This page loads results in batches; it does not download or store 1,000
-  image files on GitHub Pages.
-*/
-const API = 'https://api.openverse.org/v1/images/';
-const TARGET_WALLPAPERS = 1000;
-const BATCH_SIZE = 20;
-const categories = {
+  <script>
+  const API = 'https://api.openverse.org/v1/images/';
+  const categories = {
   Nature: 'nature landscape wallpaper',
   Cars: 'sports car automobile',
   Anime: 'anime illustration',
@@ -285,44 +447,38 @@ const categories = {
   Animals: 'wild animals wildlife',
   Architecture: 'architecture city buildings',
   Abstract: 'abstract art pattern',
-  Ocean: 'ocean sea underwater'
+  Ocean: 'ocean sea underwater',
+  'Dark Motivation': 'dark motivation success discipline',
+  'Dark Fantasy': 'dark fantasy castle mysterious landscape',
+  'Angels & Statues': 'angel statues classical sculpture',
+  'Pirates & Ships': 'pirate ships ocean sailing',
+  'Luxury Cars': 'luxury sports cars cinematic',
+  'Wealth & Success': 'wealth success golden city'
 };
 
-const gallery = document.getElementById('wallpaperGallery');
-const searchInput = document.getElementById('searchInput');
-const searchForm = document.getElementById('searchForm');
+const $ = id => document.getElementById(id);
+const gallery = $('wallpaperGallery');
+const searchInput = $('searchInput');
+const statusMessage = $('statusMessage');
+const modal = $('previewModal');
 const categoryButtons = [...document.querySelectorAll('.category-btn')];
-const emptyMessage = document.getElementById('emptyMessage');
-const countLabel = document.getElementById('countLabel');
-const statusMessage = document.getElementById('statusMessage');
-const loadMoreBtn = document.getElementById('loadMoreBtn');
-const modal = document.getElementById('previewModal');
-const previewImage = document.getElementById('previewImage');
-const previewTitle = document.getElementById('previewTitle');
-const previewCredit = document.getElementById('previewCredit');
 
-let activeCategory = 'All';
-let allImages = [];
-let categoryPages = Object.fromEntries(Object.keys(categories).map(name => [name, 1]));
-let categoryFinished = new Set();
+let activeView = 'All';
 let loading = false;
-
-function safeText(value, fallback) {
-  return (typeof value === 'string' && value.trim()) ? value.trim() : fallback;
-}
+const queries = { ...categories };   // searches are added here too
+const pages = {};                    // next page for each view
+const finished = new Set();
+const seen = new Set();
 
 function makeCard(item) {
   const card = document.createElement('article');
   card.className = 'card';
-  card.dataset.category = item.category;
-  card.dataset.search = `${item.title} ${item.category} ${item.creator}`.toLowerCase();
+  card.dataset.view = item.view;
 
   const image = document.createElement('img');
-  // Use the full image URL in the gallery for a sharper, higher-quality display.
-  image.src = item.image || item.thumbnail;
-  image.decoding = 'async';
-  image.alt = item.title;
   image.loading = 'lazy';
+  image.alt = item.title;
+  image.src = item.thumbnail;        // small file in the grid, full image in preview
   image.addEventListener('error', () => card.remove(), { once: true });
   image.addEventListener('click', () => openPreview(item));
 
@@ -334,190 +490,321 @@ function makeCard(item) {
   const bottom = document.createElement('div');
   bottom.className = 'card-bottom';
   const label = document.createElement('span');
-  label.textContent = item.category;
-  const download = document.createElement('a');
-  download.className = 'download-btn';
-  download.href = item.image;
-  download.target = '_blank';
-  download.rel = 'noopener noreferrer';
-  download.textContent = 'Open image';
+  label.textContent = item.view;
+  const open = document.createElement('button');
+open.className = 'download-btn';
+open.textContent = '⬇ Download';
+open.type = 'button';
+open.onclick = () => downloadWallpaper(item.image, item.title);
 
   const credit = document.createElement('small');
   credit.className = 'credit';
-  const creator = item.creator ? ` by ${item.creator}` : '';
-  credit.append(document.createTextNode(`Credit: ${creator || 'creator not listed'} · Licence: ${item.license || 'check source'}`));
+  credit.textContent = `Credit: ${item.creator || 'creator not listed'} · Licence: ${item.license || 'check source'}`;
   if (item.source) {
-    credit.append(document.createTextNode(' · '));
-    const sourceLink = document.createElement('a');
-    sourceLink.href = item.source;
-    sourceLink.target = '_blank';
-    sourceLink.rel = 'noopener noreferrer';
-    sourceLink.textContent = 'View source and licence';
-    credit.append(sourceLink);
+    const link = document.createElement('a');
+    link.href = item.source;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = 'View source and licence';
+    credit.append(' · ', link);
   }
 
-  bottom.append(label, download);
+  bottom.append(label, open);
   info.append(title, bottom, credit);
   card.append(image, info);
   return card;
 }
+async function downloadWallpaper(url, title) {
+  try {
+    const response = await fetch(url);
 
+    if (!response.ok) {
+      throw new Error('Download failed');
+    }
+
+    const blob = await response.blob();
+    const downloadUrl = URL.createObjectURL(blob);
+
+    const link = document.createElement('a');
+    link.href = downloadUrl;
+    link.download = `${title || 'wallpaper'}.jpg`;
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    URL.revokeObjectURL(downloadUrl);
+
+  } catch (error) {
+    alert('Download could not start. Opening the image instead.');
+    window.open(url, '_blank');
+  }
+}
 function openPreview(item) {
-  previewImage.src = item.image || item.thumbnail;
-  previewTitle.textContent = item.title;
-  previewCredit.textContent = `Creator: ${item.creator || 'Not listed'} · Licence: ${item.license || 'Check source'}`;
+  $('previewImage').src = item.image;
+  $('previewTitle').textContent = item.title;
+  $('previewCredit').textContent = `Creator: ${item.creator || 'Not listed'} · Licence: ${item.license || 'Check source'}`;
   modal.style.display = 'flex';
 }
 function closePreview() {
   modal.style.display = 'none';
-  previewImage.src = '';
+  $('previewImage').src = '';
 }
-document.getElementById('closeModal').addEventListener('click', closePreview);
-modal.addEventListener('click', event => { if (event.target === modal) closePreview(); });
-document.addEventListener('keydown', event => { if (event.key === 'Escape') closePreview(); });
+$('closeModal').addEventListener('click', closePreview);
+modal.addEventListener('click', e => { if (e.target === modal) closePreview(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closePreview(); });
 
-function applyFilters() {
-  const query = searchInput.value.trim().toLowerCase();
+function showView() {
   let visible = 0;
   [...gallery.children].forEach(card => {
-    const matchesCategory = activeCategory === 'All' || card.dataset.category === activeCategory;
-    const matchesSearch = card.dataset.search.includes(query);
-    const show = matchesCategory && matchesSearch;
+    const view = card.dataset.view;
+    const show = activeView === 'All' ? view in categories : view === activeView;
     card.style.display = show ? '' : 'none';
     if (show) visible++;
   });
-  emptyMessage.style.display = visible ? 'none' : 'block';
-  countLabel.textContent = `${allImages.length.toLocaleString()} wallpapers loaded · target ${TARGET_WALLPAPERS.toLocaleString()}`;
-}
-searchForm.addEventListener('submit', event => {
-  event.preventDefault();
-  applyFilters();
-  document.getElementById('gallery').scrollIntoView({ behavior: 'smooth' });
-});
-searchInput.addEventListener('input', applyFilters);
-
-categoryButtons.forEach(button => {
-  button.addEventListener('click', () => {
-    categoryButtons.forEach(item => item.classList.remove('active'));
-    button.classList.add('active');
-    activeCategory = button.dataset.category;
-    applyFilters();
-  });
-});
-
-const seen = new Set();
-function resultToItem(result, category) {
-  const image = result.url;
-  const thumbnail = result.thumbnail || result.url;
-  if (!image || !thumbnail) return null;
-  const key = result.id || image;
-  if (seen.has(key)) return null;
-  seen.add(key);
-  return {
-    image,
-    thumbnail,
-    title: safeText(result.title, `${category} wallpaper`),
-    category,
-    creator: safeText(result.creator, ''),
-    license: [result.license, result.license_version].filter(Boolean).join(' '),
-    source: result.foreign_landing_url || result.detail_url || ''
-  };
+  $('countLabel').textContent = `${visible} wallpapers shown`;
 }
 
-const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
-
-async function fetchCategory(category) {
-  if (categoryFinished.has(category)) return 0;
-  const page = categoryPages[category];
-  const params = new URLSearchParams({
-    q: categories[category],
-    page: String(page),
-    page_size: String(BATCH_SIZE),
-    license_type: 'commercial',
-    mature: 'false'
-  });
-
-  const response = await fetch(`${API}?${params.toString()}`);
-  if (!response.ok) {
-    if (response.status === 404) categoryFinished.add(category);
-    throw new Error(response.status === 429
-      ? 'The image catalogue is temporarily rate-limiting requests. Wait a little and try again.'
-      : `Image catalogue returned error ${response.status}.`);
-  }
-  const data = await response.json();
-  const results = Array.isArray(data.results) ? data.results : [];
-  let added = 0;
-
-  results.forEach(result => {
-    const item = resultToItem(result, category);
-    if (item) {
-      allImages.push(item);
-      gallery.appendChild(makeCard(item));
-      added++;
-    }
-  });
-
-  categoryPages[category]++;
-  if (!results.length || page >= (data.page_count || page)) categoryFinished.add(category);
-  return added;
-}
-
-async function loadBatch(initial = false) {
+// One request at a time, so you stay within Openverse's rate limits.
+async function loadMore() {
   if (loading) return;
-  loading = true;
-  loadMoreBtn.disabled = true;
-  loadMoreBtn.textContent = 'Loading…';
-  statusMessage.textContent = initial ? 'Finding wallpapers in each category…' : 'Loading another batch…';
+  const requested = activeView;
+  // "All" takes turns through the categories.
+  const view = requested === 'All'
+    ? Object.keys(categories)
+        .filter(name => !finished.has(name))
+        .sort((a, b) => (pages[a] || 1) - (pages[b] || 1))[0]
+    : requested;
+  if (!view || finished.has(view)) return;
 
-  let addedThisBatch = 0;
-  let errors = 0;
-  const names = Object.keys(categories);
+  loading = true;
+  let emptyAllCategory = false;
+  statusMessage.textContent = 'Loading…';
 
   try {
-    for (let i = 0; i < names.length; i++) {
-      if (allImages.length >= TARGET_WALLPAPERS) break;
-      const name = names[i];
-      if (categoryFinished.has(name)) continue;
-      try {
-        addedThisBatch += await fetchCategory(name);
-      } catch (error) {
-        errors++;
-        statusMessage.textContent = error.message;
-        if (error.message.includes('rate-limiting')) break;
-      }
-      // Keep anonymous API requests spaced out to respect its rate limits.
-      if (i < names.length - 1) await sleep(1100);
+    const page = pages[view] || 1;
+    const params = new URLSearchParams({
+      q: queries[view], page, page_size: 20,
+      license_type: 'commercial', mature: 'false'
+    });
+    const response = await fetch(`${API}?${params}`);
+    if (!response.ok) {
+      throw new Error(response.status === 429
+        ? 'Too many requests. Wait a little and try again.'
+        : `The image catalogue returned error ${response.status}.`);
     }
-  } finally {
-    loading = false;
-    loadMoreBtn.disabled = false;
-    loadMoreBtn.textContent = 'Load more wallpapers';
-    applyFilters();
+    const data = await response.json();
+    const results = data.results || [];
 
-    if (allImages.length >= TARGET_WALLPAPERS) {
-      statusMessage.textContent = 'The 1,000-wallpaper target has been reached.';
-      loadMoreBtn.hidden = true;
-    } else if (categoryFinished.size === names.length) {
-      statusMessage.textContent = `The catalogue returned ${allImages.length} available results. More results may not be available for these searches.`;
-      loadMoreBtn.hidden = true;
-    } else if (errors && addedThisBatch === 0) {
-      statusMessage.textContent += ' Please try again later.';
-    } else {
-      statusMessage.textContent = addedThisBatch
-        ? `Added ${addedThisBatch} wallpapers. Select “Load more wallpapers” for the next batch.`
-        : 'No new results in this batch. Try loading again later.';
-    }
+    results.forEach(r => {
+  const key = view in categories ? r.id : view + r.id;
+
+  if (!r.url || seen.has(key)) return;
+
+  seen.add(key);
+
+  gallery.append(makeCard({
+    view,
+    image: r.url,
+    thumbnail: r.thumbnail || r.url,
+    title: r.title || 'Wallpaper',
+    creator: r.creator,
+    license: [r.license, r.license_version].filter(Boolean).join(' '),
+    source: r.foreign_landing_url || ''
+  }));
+});
+
+    pages[view] = page + 1;
+    if (!results.length || page >= (data.page_count || page)) finished.add(view);
+    statusMessage.textContent = results.length ? '' : 'No wallpapers found. Try another word.';
+  } catch (error) {
+    statusMessage.textContent = error.message;
+  } finally {
+    loading = false;    
+    showView();
+    // If the visitor switched views while this was loading, load the new one.
+    if (activeView !== requested && activeView !== 'All' && !pages[activeView]) loadMore();
   }
 }
 
-loadMoreBtn.addEventListener('click', () => loadBatch(false));
-loadBatch(true);
+function selectView(view) {
+  activeView = view;
+  categoryButtons.forEach(b => b.classList.toggle('active', b.dataset.category === view));
+  statusMessage.textContent = '';
+  showView();
+  if (view !== 'All' && !pages[view]) loadMore();
+}
 
-document.querySelectorAll('.premium-btn').forEach(button => {
-  button.addEventListener('click', () => {
-    alert('Premium downloads are coming soon! Stay tuned.');
-  });
+categoryButtons.forEach(b => b.addEventListener('click', () => selectView(b.dataset.category)));
+// Automatic wallpaper loading on scroll
+const observer = new IntersectionObserver(entries => {
+  if (entries[0].isIntersecting) {
+    loadMore();
+  }
+}, {
+  rootMargin: '500px'
 });
+
+observer.observe($('loadSentinel'));
+$('searchForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const term = searchInput.value.trim();
+  if (!term) return selectView('All');
+  const view = `Search: ${term}`;
+  queries[view] = term;
+  selectView(view);
+  $('gallery').scrollIntoView();
+});
+
+function buyPremium(collection, price) {
+  alert(`You selected ${collection}. Price: KSh ${price}. Secure payments are coming soon.`);
+}
+function openPremiumPanel() {
+  document.getElementById('premiumPanel').classList.add('active');
+  document.getElementById('premiumOverlay').classList.add('active');
+}
+
+function closePremiumPanel() {
+  document.getElementById('premiumPanel').classList.remove('active');
+  document.getElementById('premiumOverlay').classList.remove('active');
+}
+
+// Featured row: your own AI images. Edit the file names and titles here.
+// Automatically load Featured Wallpapers from Openverse
+async function loadFeaturedWallpapers() {
+  const themes = [
+    'dark angel statue cinematic',
+    'warrior sword fantasy landscape',
+    'pirate ship stormy ocean',
+    'luxury sports car at night',
+    'dark fantasy castle',
+    'golden city cinematic',
+'mysterious mountain landscape',
+'galaxy space fantasy',
+'money and success luxury lifestyle',
+'space warrior cosmic fantasy'
+];
+  const row = $('featuredRow');
+
+  for (const theme of themes) {
+    try {
+      const params = new URLSearchParams({
+        q: theme,
+        page_size: 1,
+        license_type: 'commercial',
+        mature: 'false'
+      });
+
+      const response = await fetch(`${API}?${params}`);
+
+      if (!response.ok) continue;
+
+      const data = await response.json();
+      const item = data.results?.[0];
+
+      if (!item || !item.url) continue;
+
+      const shot = document.createElement('div');
+      shot.className = 'shot';
+
+      const img = document.createElement('img');
+      img.src = item.thumbnail || item.url;
+      img.alt = item.title || theme;
+      img.loading = 'lazy';
+
+      const badge = document.createElement('b');
+      badge.textContent = 'FEATURED';
+
+      const title = document.createElement('span');
+      title.textContent = item.title || theme;
+
+      img.onerror = () => shot.remove();
+
+      shot.append(img, badge, title);
+
+      shot.addEventListener('click', () => {
+        openPreview({
+          title: item.title || theme,
+          image: item.url,
+          creator: item.creator || 'Not listed',
+          license: item.license || 'Check source'
+        });
+      });
+
+      row.appendChild(shot);
+
+    } catch (error) {
+      console.log('Featured wallpaper error:', error);
+    }
+  }
+
+  if (!row.children.length) {
+    $('featured').hidden = true;
+  }
+}
+
+// Keep category buttons without requiring local images
+categoryButtons.forEach(button => {
+  const label = document.createElement('span');
+  label.textContent = button.dataset.category;
+  button.replaceChildren(label);
+});
+
+loadFeaturedWallpapers();
+loadMore();   // loads one category first
 </script>
+
+<div id="premiumPanel" class="premium-panel">
+
+    <button class="close-premium" onclick="closePremiumPanel()">✕</button>
+
+    <h2>✨ Premium Collections</h2>
+    <p>Unlock exclusive wallpapers for your device.</p>
+
+    <div class="premium-item">
+        <img src="images/starter.jpg"
+        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=800'"
+        alt="Starter Collection">
+
+        <h3>Starter Collection</h3>
+        <p>KSh 100</p>
+        <button>Explore</button>
+    </div>
+
+    <div class="premium-item">
+        <img src="images/elite.jpg"
+        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=800'"
+        alt="Elite Collection">
+
+        <h3>Elite Collection</h3>
+        <p>KSh 200</p>
+        <button>Explore</button>
+    </div>
+
+    <div class="premium-item">
+        <img src="images/ultra.jpg"
+        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800'"
+        alt="Ultra HD Collection">
+
+        <h3>Ultra HD Collection</h3>
+        <p>KSh 300</p>
+        <button>Explore</button>
+    </div>
+
+    <div class="premium-item">
+        <img src="images/ultimate.jpg"
+        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=800'"
+        alt="Ultimate Bundle">
+
+        <h3>Ultimate Bundle</h3>
+        <p>KSh 400</p>
+        <button>Explore</button>
+    </div>
+
+</div>
+
+<div id="premiumOverlay" class="premium-overlay"
+onclick="closePremiumPanel()"></div>
+
 </body>
 </html>
