@@ -655,9 +655,43 @@ $('searchForm').addEventListener('submit', e => {
   selectView(view);
   $('gallery').scrollIntoView();
 });
+async function buyPremium(collection, price) {
+  const phoneNumber = prompt(
+    "Enter your M-Pesa phone number (e.g. 254712345678):"
+  );
 
-function buyPremium(collection, price) {
-  alert(`You selected ${collection}. Price: KSh ${price}. Secure payments are coming soon.`);
+  if (!phoneNumber) return;
+
+  const cleanPhone = phoneNumber.replace(/\s+/g, "");
+
+  try {
+    const response = await fetch("/api/stkpush", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        phoneNumber: cleanPhone,
+        collection: collection
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      alert(data.error || "Payment request failed.");
+      return;
+    }
+
+    alert(
+      data.CustomerMessage ||
+      "Sandbox STK Push request accepted. Check the test response."
+    );
+
+  } catch (error) {
+    console.error(error);
+    alert("Could not connect to the payment server.");
+  }
 }
 function openPremiumPanel() {
   document.getElementById('premiumPanel').classList.add('active');
